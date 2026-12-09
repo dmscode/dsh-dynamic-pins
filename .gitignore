@@ -4,3 +4,5 @@ lib/
 .DS_Store
 
 assets/_preview*.png
+
+scripts/
