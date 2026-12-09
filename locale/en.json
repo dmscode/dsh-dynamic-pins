@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Dynamic pins",
+    "description": "Pin frequently used conversations to the top of the sidebar. Rows group by workspace and each group collapses; the group holding the open conversation keeps that conversation outside when collapsed. Rows carry per-session status for waiting, working, and unread-finished turns."
+  }
+}

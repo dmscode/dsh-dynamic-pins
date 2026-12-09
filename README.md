@@ -1,5 +1,7 @@
 # dsh-dynamic-pins
 
+<img src="assets/cover-1600x900.png" alt="dsh-dynamic-pins：把常用对话钉在侧边栏顶上" width="100%">
+
 把常用对话固定在 DeepSeek Harness 侧边栏「工作区」标题下方，随时一键切回。列表按工作区分组，可折叠，并显示每条对话的实时状态。
 
 > English summary at the bottom.
