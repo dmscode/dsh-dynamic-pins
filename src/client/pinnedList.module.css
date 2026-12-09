@@ -1,0 +1,200 @@
+/* A flow block inserted right under the sidebar "工作区" heading. */
+.host {
+  display: block;
+  /* Margins belong to the inserted element; the sidebar keeps flowing around it. */
+  margin: 2px 10px 8px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: inherit;
+  font-size: 12px;
+}
+
+/* One workspace: its full-width header and the rows it owns, kept together. */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--row-fill);
+  color: var(--row-ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.headerGlyphs {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+}
+
+.headerLabel {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.count {
+  flex: none;
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.65;
+}
+
+.chevron {
+  flex: none;
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+.row {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 25px;
+  /* No left inset: the tag sits against the outline, with no sliver of background. */
+  padding: 0 3px 0 0;
+  overflow: hidden;
+  /* Transparent until active, so only the active row grows a colored outline.
+     The right edge is thicker, so the active row ends in a visible colored cap. */
+  border: 2px solid transparent;
+  border-right-width: 5px;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+/* A colored glyph inside the tag: no circle, no background, no reserved space when idle. */
+.glyph {
+  flex: none;
+  color: var(--tone, currentColor);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.glyph[data-tone='busy'] {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Only on hover: the close affordance must not compete with the status slot. */
+.close {
+  display: none;
+  flex: none;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+  border-radius: 50%;
+  color: inherit;
+  opacity: 0.65;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.row:hover .close {
+  display: flex;
+}
+
+.close:hover {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  color: #d14343;
+  opacity: 1;
+}
+
+.row:hover {
+  background: color-mix(in srgb, var(--row-fill) 28%, transparent);
+}
+
+/* Dragged row fades; the row under the pointer shows a line where the drop lands. */
+.row[data-dragging] {
+  opacity: 0.45;
+}
+
+.row[data-drag-over] {
+  box-shadow: inset 0 2px 0 var(--row-line);
+}
+
+/*
+ * The outline reuses the tag's own fill: tag and text then read as one object
+ * instead of a label parked next to a link. The active row keeps the default
+ * background — only the outline and the tag carry the color.
+ */
+.row[data-active] {
+  border-color: var(--row-fill);
+  background: transparent;
+}
+
+.tag {
+  /* Stretch instead of a fixed line box: a line-height shorter than the content
+     box left a 1px gap under the tag once the border grew to 2px. */
+  display: inline-flex;
+  flex: none;
+  align-self: stretch;
+  align-items: center;
+  gap: 3px;
+  max-width: 84px;
+  padding: 0 7px;
+  overflow: hidden;
+  /* A quiet filled chip: no border, color carried by the background alone. */
+  border-radius: 5px;
+  background: var(--row-fill);
+  color: var(--row-ink);
+  font-size: 10px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Truncation lives on the text, because a flex container cannot ellipsize its own run. */
+.tagText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  padding: 0 7px;
+  overflow: hidden;
+  color: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
