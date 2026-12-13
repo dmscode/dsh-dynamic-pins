@@ -1,6 +1,6 @@
 {
   "name": "dsh-dynamic-pins",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Dynamic pins: keep frequently used conversations at the top of the DeepSeek Harness sidebar, grouped by workspace and collapsible, with live per-session status.",
   "icon": "./assets/icon.svg",
   "keywords": [
@@ -42,8 +42,8 @@
     "assets/cover-1600x900.png"
   ],
   "engines": {
-    "node": "^22.19.0 || >=24.0.0",
-    "dsh": "^0.2.2-rc.5"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "^0.3.0-rc.1"
   },
   "dsh": {
     "bundle": {
@@ -69,21 +69,21 @@
     "access": "public"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh-client-locale": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-store": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-conversation": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-layout": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-primitives": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-renderer": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-slots": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-theme": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-workspace": "0.2.2-rc.5",
-    "@types/react": "18.3.31",
-    "@types/react-dom": "18.3.7",
+    "@deepseek-ai/cordis": "4.2.0",
+    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-store": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-layout": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-theme": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-workspace": "0.3.0-rc.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "lightningcss": "1.33.0",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "tsdown": "0.22.14",
     "typescript": "6.0.3"
   }

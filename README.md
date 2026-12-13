@@ -59,8 +59,8 @@ dsh plugin add dsh-dynamic-pins
 
 ## 兼容性
 
-- DSH `^0.2.2-rc.5`
-- Node `^22.19.0 || >=24.0.0`
+- DSH `^0.3.0-rc.1`
+- Node `^24.22.3 || >=26.13.1`
 - 浏览器端需要 `@deepseek-ai/dsh-client-ui-primitives` 等平台模块，宿主已内置
 
 ## 开发
