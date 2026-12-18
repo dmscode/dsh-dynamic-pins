@@ -186,9 +186,13 @@ export function apply(ctx: Context): void {
 
     const offSessions = ctx.sessions.list.subscribe(rebuild) as unknown as () => void
 
-    // Status lives on uiSession, which is optional: without it the rows simply carry no badge.
-    const statusScope = ctx.inject(['uiSession'], (inner) => {
-      const source = (inner.get('uiSession') as { sessionStatus?: StatusSource } | undefined)?.sessionStatus
+    // Status lives on uiSession as the separate `uiSession.sessionStatus` service. Reading
+    // it requires injecting that exact name: reaching it through uiSession's proxy without
+    // the injection makes Cordis reject the property read. Both are optional, so the list
+    // still renders (without badges) when the status plugin is absent.
+    const statusScope = ctx.inject(['uiSession', 'uiSession.sessionStatus'], (inner) => {
+      const holder = inner as unknown as { uiSession: { sessionStatus?: StatusSource } }
+      const source = holder.uiSession.sessionStatus
       if (source === undefined) return
       statusSource = source
       statusMap = readStatus()
@@ -201,6 +205,7 @@ export function apply(ctx: Context): void {
         off()
         statusSource = null
         statusMap = new Map()
+        rebuild()
       }
     }) as { dispose?: () => void } | undefined
 

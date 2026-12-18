@@ -1,5 +1,9 @@
 # 更新日志
 
+## 1.2.1
+
+- 修复 DSH `0.3.0-rc.3` 下置顶列表的实时状态徽标消失：按 Cordis 要求同时注入 `uiSession` 与 `uiSession.sessionStatus`，状态事件恢复订阅。
+
 ## 1.2.0
 
 - 适配 DSH `0.3.0-rc.1`：`engines.dsh` 改为 `^0.3.0-rc.1`，`engines.node` 跟随 0.3 的运行时要求改为 `^24.22.3 || >=26.13.1`。
