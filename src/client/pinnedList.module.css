@@ -71,8 +71,8 @@
   align-items: stretch;
   width: 100%;
   height: 28px;
-  /* The left inset reserves a rail for the status stripe; inactive rows keep it blank. */
-  padding: 0 3px 0 4px;
+  /* Both edge tags sit flush against the outline now that the stripe rail is gone. */
+  padding: 0;
   overflow: hidden;
   /* Transparent until active, so only the active row grows a colored outline.
      The right edge is thicker, so the active row ends in a visible colored cap. */
@@ -87,22 +87,24 @@
   transition: border-color 120ms ease, background 120ms ease;
 }
 
-/* The right-hand capsule repeats the state in colour, glyph and words. */
+/*
+ * State badges use the same borderless, rounded filled-chip geometry as the
+ * workspace tag, so both ends of a row read as one label system. Only the
+ * state colour and glyph distinguish them.
+ */
 .status {
   display: inline-flex;
   flex: none;
-  align-self: center;
+  align-self: stretch;
   align-items: center;
-  gap: 4px;
-  height: 18px;
+  gap: 3px;
   margin-left: 2px;
-  padding: 0 6px;
-  border: 1px solid color-mix(in srgb, var(--tone) 28%, transparent);
-  border-radius: 999px;
+  padding: 0 7px;
+  border-radius: 5px;
   background: color-mix(in srgb, var(--tone) 14%, transparent);
   color: color-mix(in srgb, var(--tone) 72%, currentColor);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 600;
   line-height: 1;
   white-space: nowrap;
 }
@@ -231,19 +233,6 @@
 
 .row[data-tone]:hover {
   background: color-mix(in srgb, var(--tone) 15%, transparent);
-}
-
-.row[data-tone]::before {
-  content: '';
-  position: absolute;
-  top: 5px;
-  bottom: 5px;
-  left: 0;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background: var(--tone);
-  opacity: 0.9;
-  pointer-events: none;
 }
 
 /* Dragged row fades; the row under the pointer shows a line where the drop lands. */
