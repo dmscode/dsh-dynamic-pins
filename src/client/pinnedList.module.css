@@ -114,16 +114,36 @@
   line-height: 1;
 }
 
+.statusGlyph[data-tone='busy'] {
+  /* The glyph ink was not centred in its line box, so the ring drifted off the dot. */
+  width: 10px;
+  height: 10px;
+  font-size: 0;
+}
+
+.statusGlyph[data-tone='busy']::before,
 .statusGlyph[data-tone='busy']::after {
   content: '';
   position: absolute;
   top: 50%;
   left: 50%;
+  border-radius: 50%;
+}
+
+.statusGlyph[data-tone='busy']::before {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: currentColor;
+}
+
+.statusGlyph[data-tone='busy']::after {
   width: 10px;
   height: 10px;
+  /* The border otherwise adds 1.5px outside the width and shifts the ring's box. */
+  box-sizing: border-box;
   margin: -5px 0 0 -5px;
   border: 1.5px solid var(--tone);
-  border-radius: 50%;
   animation: busyRing 1.6s ease-out infinite;
 }
 
