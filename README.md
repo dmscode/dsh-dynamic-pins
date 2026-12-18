@@ -11,17 +11,17 @@
 - **置顶常用对话**：打开过的对话会自动进入列表，最多 8 条；新条目追加在末尾，顺序不会因为你切换对话而改变。
 - **手动排序**：拖动行即可调整顺序，结果写入 localStorage，刷新后保持。
 - **按工作区分组**：同一工作区的对话连续排列，并使用该工作区的固定配色，一眼分辨归属。
-- **折叠**：点击行内的工作区标签即可折叠该工作区——折叠后显示一条通栏的工作区行（含该组全部状态图标与对话数）；点击通栏行展开。
+- **折叠**：点击行内的工作区标签即可折叠该工作区——折叠后显示一条通栏的工作区行（含该组各状态的数量与对话数）；点击通栏行展开。
 - **保留当前对话**：即使工作区被折叠，当前正在查看的对话仍会显示在工作区行下方，不会被一起收进去。
-- **状态图标**：行首（工作区标签内）显示语义化状态，只在需要时出现，空闲时完全不占位。
+- **状态胶囊**：有状态时在行尾显示带图标和文字的彩色胶囊，同时给整行加淡色底和左侧色条，空闲时不占位。折叠的工作区用同色小徽标汇总各状态的数量。
 
   | 图标 | 含义 | 颜色 |
   | --- | --- | --- |
-  | `?` | 等待你回答问题 | 琥珀 |
+  | `?` | 等你回答 | 琥珀 |
   | `!` | 等待批准 | 紫 |
-  | `☰` | 等待确认计划 | 青 |
-  | `●` | 正在生成（缓慢呼吸） | 蓝 |
-  | `✓` | 已完成但还没查看 | 绿 |
+  | `☰` | 待确认计划 | 青 |
+  | `●` | 工作中（脉冲外圈，跟随系统的减少动态效果设置） | 蓝 |
+  | `✓` | 已完成，未查看 | 绿 |
   | `✕` | 上次运行出错 | 红 |
 
 - **移除**：悬停某一行，右侧出现 `✕`，点击把它从列表移除（不会删除对话）。
@@ -80,4 +80,4 @@ MIT
 
 ---
 
-**English summary** — Pin your most-used conversations under the sidebar workspace heading. Sessions are grouped by workspace with stable per-workspace colors, groups fold into a single full-width row, the currently open conversation always stays visible, and each row carries a colored status glyph (waiting for answer/approval, running, unseen completion, failure). Drag to reorder; pinned order never changes on its own. Requires DSH `^0.2.2-rc.5`.
+**English summary** — Pin your most-used conversations under the sidebar workspace heading. Sessions are grouped by workspace with stable per-workspace colors, groups fold into a single full-width row, the currently open conversation always stays visible, and each row carries a colored status capsule with text and a row-level tint (waiting for answer/approval/plan confirmation, running, unseen completion, failure). Drag to reorder; pinned order never changes on its own. Requires DSH `^0.3.0-rc.1`.

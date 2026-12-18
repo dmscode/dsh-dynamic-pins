@@ -201,14 +201,14 @@ function titleOf(session: SeatSession): string {
   return session.displayTitle ?? session.title ?? session.id
 }
 
-/** Glyph and tone per state; the slot keeps its width either way. */
+/** Glyph, short wording and tone per state; wording also serves colour-blind users. */
 const STATUS_TONES = {
-  ask: { glyph: '?', color: '#c08a12', hint: '等待回答' },
-  approve: { glyph: '!', color: '#8b5cf6', hint: '等待批准' },
-  plan: { glyph: '☰', color: '#0e8a8a', hint: '等待确认计划' },
-  busy: { glyph: '●', color: '#3b71c8', hint: '工作中' },
-  failed: { glyph: '✕', color: '#d14343', hint: '上次运行出错' },
-  done: { glyph: '✓', color: '#2f8f5b', hint: '已完成，未查看' },
+  ask: { glyph: '?', label: '等你回答', color: '#c08a12', hint: '等待回答' },
+  approve: { glyph: '!', label: '待批准', color: '#8b5cf6', hint: '等待批准' },
+  plan: { glyph: '☰', label: '待确认', color: '#0e8a8a', hint: '等待确认计划' },
+  busy: { glyph: '●', label: '工作中', color: '#3b71c8', hint: '工作中' },
+  failed: { glyph: '✕', label: '出错', color: '#d14343', hint: '上次运行出错' },
+  done: { glyph: '✓', label: '未查看', color: '#2f8f5b', hint: '已完成，未查看' },
 } as const
 
 type StatusTone = keyof typeof STATUS_TONES
@@ -257,14 +257,20 @@ function groupRows(rows: readonly SeatSession[]): Group[] {
   return groups
 }
 
-/** Headers carry the folded states, so a collapsed workspace still shows what matters. */
-function headerTones(members: readonly SeatSession[], status: ReadonlyMap<string, StatusView>): StatusTone[] {
-  const seen = new Set<StatusTone>()
+/** Folded headers count each tone, so a collapsed workspace still shows what matters. */
+function headerStatusCounts(
+  members: readonly SeatSession[],
+  status: ReadonlyMap<string, StatusView>,
+): { tone: StatusTone; count: number }[] {
+  const counts = new Map<StatusTone, number>()
   for (const member of members) {
     const tone = toneOf(status.get(member.id))
-    if (tone !== null) seen.add(tone)
+    if (tone !== null) counts.set(tone, (counts.get(tone) ?? 0) + 1)
   }
-  return TONE_ORDER.filter(tone => seen.has(tone))
+  return TONE_ORDER.flatMap(tone => {
+    const count = counts.get(tone)
+    return count === undefined ? [] : [{ tone, count }]
+  })
 }
 
 export function PinnedList({ api }: { api: PinsApi }): ReactNode {
@@ -292,10 +298,18 @@ export function PinnedList({ api }: { api: PinsApi }): ReactNode {
         type="button"
         className={css.row}
         data-active={session.id === state.active || undefined}
+        data-tone={tone ?? undefined}
         data-dragging={flat === dragFrom || undefined}
         data-drag-over={flat === dragOver && flat !== dragFrom ? 'after' : undefined}
         draggable
-        style={{ '--row-fill': color.fill, '--row-line': color.line, '--row-ink': color.ink } as CSSProperties}
+        style={
+          {
+            '--row-fill': color.fill,
+            '--row-line': color.line,
+            '--row-ink': color.ink,
+            '--tone': badge?.color,
+          } as CSSProperties
+        }
         title={`${titleOf(session)}${group.folder === '' ? '' : `\n${group.folder}`}`}
         onClick={() => api.open(session.id)}
         onDragStart={(event) => {
@@ -333,19 +347,19 @@ export function PinnedList({ api }: { api: PinsApi }): ReactNode {
             api.toggleGroup(group.key)
           }}
         >
-          {badge === null ? null : (
-            <span
-              className={css.glyph}
-              data-tone={tone ?? undefined}
-              style={{ '--tone': badge.color } as CSSProperties}
-              aria-label={badge.hint}
-            >
-              {badge.glyph}
-            </span>
-          )}
           <span className={css.tagText}>{group.folder === '' ? initialOf(titleOf(session)) : group.folder}</span>
         </span>
-        <span className={css.label}>{titleOf(session)}</span>
+        <span className={css.label}>
+          <span className={css.labelText}>{titleOf(session)}</span>
+        </span>
+        {badge === null ? null : (
+          <span className={css.status} data-tone={tone} aria-label={badge.hint}>
+            <span className={css.statusGlyph} data-tone={tone} aria-hidden="true">
+              {badge.glyph}
+            </span>
+            <span aria-hidden="true">{badge.label}</span>
+          </span>
+        )}
         <span
           className={css.close}
           role="button"
@@ -369,7 +383,7 @@ export function PinnedList({ api }: { api: PinsApi }): ReactNode {
       {groups.map(group => {
         const color = colorAt(group.slot)
         const collapsed = state.collapsed.has(group.key)
-        const tones = headerTones(group.members, state.status)
+        const statusCounts = headerStatusCounts(group.members, state.status)
         const label = group.folder === '' ? initialOf(titleOf(group.members[0])) : group.folder
         // The header exists only while folded: expanded groups read as a plain run of rows
         // carrying their own tags, so no extra line is spent on a workspace title.
@@ -391,17 +405,18 @@ export function PinnedList({ api }: { api: PinsApi }): ReactNode {
               title={`${label}（${group.members.length} 个对话）：展开`}
               onClick={() => api.toggleGroup(group.key)}
             >
-              {tones.length === 0 ? null : (
+              {statusCounts.length === 0 ? null : (
                 <span className={css.headerGlyphs}>
-                  {tones.slice(0, 3).map(tone => (
+                  {statusCounts.slice(0, 3).map(({ tone, count }) => (
                     <span
                       key={tone}
-                      className={css.glyph}
+                      className={css.headerStatus}
                       data-tone={tone}
                       style={{ '--tone': STATUS_TONES[tone].color } as CSSProperties}
-                      aria-label={STATUS_TONES[tone].hint}
+                      aria-label={`${STATUS_TONES[tone].hint}：${count} 个会话`}
                     >
-                      {STATUS_TONES[tone].glyph}
+                      <span aria-hidden="true">{STATUS_TONES[tone].glyph}</span>
+                      <span aria-hidden="true">{count}</span>
                     </span>
                   ))}
                 </span>
