@@ -5,4 +5,5 @@ lib/
 
 assets/_preview*.png
 
-scripts/
+scripts/*
+!scripts/release-notes.mjs
