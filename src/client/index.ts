@@ -186,11 +186,11 @@ export function apply(ctx: Context): void {
 
     const offSessions = ctx.sessions.list.subscribe(rebuild) as unknown as () => void
 
-    // Status lives on uiSession as the separate `uiSession.sessionStatus` service. Reading
-    // it requires injecting that exact name: reaching it through uiSession's proxy without
-    // the injection makes Cordis reject the property read. Both are optional, so the list
-    // still renders (without badges) when the status plugin is absent.
-    const statusScope = ctx.inject(['uiSession', 'uiSession.sessionStatus'], (inner) => {
+    // Status lives on uiSession as the separate associated service `uiSession:sessionStatus`
+    // (0.4+ canonical key; property access stays dotted). Reading it requires injecting the
+    // service key, or Cordis rejects the property read. Both are optional, so the list still
+    // renders (without badges) when the status plugin is absent.
+    const statusScope = ctx.inject(['uiSession', 'uiSession:sessionStatus'], (inner) => {
       const holder = inner as unknown as { uiSession: { sessionStatus?: StatusSource } }
       const source = holder.uiSession.sessionStatus
       if (source === undefined) return
